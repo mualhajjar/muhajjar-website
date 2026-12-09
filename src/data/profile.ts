@@ -10,8 +10,8 @@ export const SITE_URL = 'https://muhajjar.com';
 export const person = {
   name: { ar: 'منذر الحجار', en: 'Munther AlHajjar' } as T,
   title: {
-    ar: 'مدير المشاريع الإعلامية وتطوير الأعمال',
-    en: 'Media Project Manager & Business Development',
+    ar: 'مدير أول للإعلام والتسويق وإدارة المشاريع',
+    en: 'Senior Media Manager',
   } as T,
   location: { ar: 'الرياض، المملكة العربية السعودية', en: 'Riyadh, Saudi Arabia' } as T,
   email: 'mu.alhajjar@gmail.com',
