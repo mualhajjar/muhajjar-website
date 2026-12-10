@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from 'react';
+import { Fragment, useCallback, useEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from 'react';
 import { person } from '../data/profile';
 import { t, ui } from '../i18n';
 import { other, pathFor, type PageId, type Route } from '../routes';
+import { AskAi } from './AskAi';
 import { Icon } from './Icon';
 
 type NavItem = { page: PageId | 'contact'; key: keyof typeof ui.nav; hash?: string; desktop?: boolean };
@@ -56,6 +57,18 @@ export function ThemeToggle({ lang }: { lang: Route['lang'] }) {
 export function Header({ route }: { route: Route }) {
   const { lang } = route;
   const [open, setOpen] = useState(false);
+  const [askOpen, setAskOpen] = useState(false);
+  const closeAsk = useCallback(() => setAskOpen(false), []);
+  /** «عندك سؤال؟» sits just before Contact in both navs; it opens the AskAi dialog. */
+  const openAsk = (e: MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    setOpen(false);
+    setAskOpen(true);
+  };
+
+  useEffect(() => {
+    if (location.hash === '#ask-ai') setAskOpen(true);
+  }, []);
   const closeRef = useRef<HTMLButtonElement>(null);
   const openRef = useRef<HTMLButtonElement>(null);
   const altHref = pathFor(other(lang), route.page === 'notfound' ? 'home' : route.page, route.slug);
@@ -123,9 +136,16 @@ export function Header({ route }: { route: Route }) {
         </a>
         <nav className="nav" aria-label={t(ui.primaryNav, lang)}>
           {NAV.filter((n) => n.desktop !== false).map((n) => (
-            <a key={n.key} href={navHref(route, n.page, n.hash)} aria-current={isCurrent(route, n.page, n.hash) ? 'page' : undefined}>
-              {t(ui.nav[n.key], lang)}
-            </a>
+            <Fragment key={n.key}>
+              {n.page === 'contact' && (
+                <a href="#ask-ai" className="ask-ai-tab" aria-haspopup="dialog" onClick={openAsk}>
+                  {t(ui.askAi.tab, lang)}
+                </a>
+              )}
+              <a href={navHref(route, n.page, n.hash)} aria-current={isCurrent(route, n.page, n.hash) ? 'page' : undefined}>
+                {t(ui.nav[n.key], lang)}
+              </a>
+            </Fragment>
           ))}
         </nav>
         <div className="bar-tools">
@@ -150,10 +170,18 @@ export function Header({ route }: { route: Route }) {
         </div>
         <nav className="overlay-nav wrap" aria-label={t(ui.primaryNav, lang)}>
           {NAV.map((n, i) => (
-            <a key={n.key} href={navHref(route, n.page, n.hash)} onClick={() => setOpen(false)} aria-current={isCurrent(route, n.page, n.hash) ? 'page' : undefined}>
-              <span>{t(ui.nav[n.key], lang)}</span>
-              <span className="mono">{String(i + 1).padStart(2, '0')}</span>
-            </a>
+            <Fragment key={n.key}>
+              {n.page === 'contact' && (
+                <a href="#ask-ai" className="ask-ai-tab" aria-haspopup="dialog" onClick={openAsk}>
+                  <span>{t(ui.askAi.tab, lang)}</span>
+                  <span className="mono" aria-hidden="true">✦</span>
+                </a>
+              )}
+              <a href={navHref(route, n.page, n.hash)} onClick={() => setOpen(false)} aria-current={isCurrent(route, n.page, n.hash) ? 'page' : undefined}>
+                <span>{t(ui.nav[n.key], lang)}</span>
+                <span className="mono">{String(i + 1).padStart(2, '0')}</span>
+              </a>
+            </Fragment>
           ))}
         </nav>
         <div className="overlay-foot wrap">
@@ -161,6 +189,7 @@ export function Header({ route }: { route: Route }) {
           <span className="mono">{t(person.location, lang)}</span>
         </div>
       </div>
+      <AskAi lang={lang} open={askOpen} onClose={closeAsk} />
     </>
   );
 }

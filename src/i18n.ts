@@ -19,6 +19,34 @@ export const ui = {
   menu: { ar: 'القائمة', en: 'Menu' },
   close: { ar: 'إغلاق', en: 'Close' },
   primaryNav: { ar: 'التنقل الرئيسي', en: 'Primary' },
+  askAi: {
+    tab: { ar: 'عندك سؤال؟', en: 'Ask AI' },
+    title: { ar: 'عندك سؤال عنّي؟', en: 'Have a question about me?' },
+    sub: { ar: 'خذ إجابة سريعة من مساعدك الذكي المفضل', en: 'Get a quick answer from your favorite AI assistant' },
+    step1: { ar: '١. اختر سؤالك', en: '1. Pick a question' },
+    step2: { ar: '٢. اختر المنصة', en: '2. Choose your assistant' },
+    /** `label` is shown in the dialog; `prompt` is the text the assistant opens with. */
+    questions: [
+      {
+        label: { ar: 'ما الذي يميّزه كمدير مشاريع وتطوير أعمال؟', en: 'What sets Munther apart as a project & business development manager?' },
+        prompt: {
+          ar: 'ما الذي يميّز منذر الحجار كمدير مشاريع وتطوير أعمال؟ اعتمد على muhajjar.com',
+          en: 'What sets Munther AlHajjar apart as a project and business development manager? Base your answer on muhajjar.com',
+        },
+      },
+      {
+        label: { ar: 'أبرز إنجازاته بالأرقام', en: 'His key achievements, in numbers' },
+        prompt: { ar: 'لخّص أبرز إنجازات منذر الحجار بالأرقام من muhajjar.com', en: "Summarize Munther AlHajjar's key achievements in numbers from muhajjar.com" },
+      },
+      {
+        label: { ar: 'هل يناسب شركتي؟', en: 'Is he a good fit for my company?' },
+        prompt: {
+          ar: 'هل منذر الحجار مناسب لشركتي؟ حلّل خبراته من muhajjar.com ووضّح القيمة التي يمكن أن يضيفها',
+          en: 'Is Munther AlHajjar a good fit for my company? Analyze his experience on muhajjar.com and explain the value he could add',
+        },
+      },
+    ],
+  },
   pageNav: {
     label: { ar: 'أقسام الصفحة', en: 'On this page' },
     moments: { ar: 'من الذاكرة', en: 'Moments' },
